@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>李四 · 个人主页</title>
+<meta name="description" content="李四 · 独立开发者 · 把咖啡转化成代码的天才程序员" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f3efe2;
+    --ink: #111111;
+    --yellow: #ffd23f;
+    --pink: #ff6b9d;
+    --blue: #4d9fff;
+    --lime: #bdf24a;
+    --orange: #ff8a3d;
+    --purple: #b88cff;
+    --disp: 'Archivo Black', system-ui, sans-serif;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(#11111114 1.4px, transparent 1.4px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 44px;
+  }
+
+  /* core neobrutal pieces */
+  .card {
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    background: #fff;
+  }
+  .card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .pill {
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    text-decoration: none;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: baseline;
+    padding: 14px 24px;
+  }
+  .pill:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+  .chip {
+    border: 2px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fff;
+    padding: 2px 9px;
+  }
+
+  /* top bar */
+  .topbar {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .topbar .spacer { flex: 1; }
+  .badge-online {
+    background: var(--lime);
+    padding: 2px 8px;
+    border: 2px solid var(--ink);
+  }
+
+  /* hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+    margin-top: 22px;
+    align-items: stretch;
+  }
+  .hero-left {
+    background: var(--yellow);
+    padding: 34px 30px;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--yellow);
+    display: inline-block;
+    padding: 4px 12px;
+    transform: rotate(-2deg);
+  }
+  .hero-name {
+    margin: 18px 0 0;
+    font-family: var(--disp);
+    font-size: 110px;
+    line-height: 0.86;
+    letter-spacing: -2px;
+  }
+  .hero-blurb {
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 500;
+    max-width: 520px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat .v {
+    font-family: var(--disp);
+    font-size: 40px;
+    line-height: 1;
+  }
+  .stat .k {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+  .stat.pink { background: var(--pink); }
+  .stat.blue { background: var(--blue); }
+  .stat.lime { background: var(--lime); }
+  .stat.orange { background: var(--orange); }
+
+  /* section heading */
+  .section-head {
+    display: inline-block;
+    padding: 8px 18px;
+    font-family: var(--disp);
+    font-size: 22px;
+    color: var(--ink);
+    margin: 40px 0 22px;
+    transform: rotate(-1deg);
+  }
+
+  /* projects */
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .project { padding: 24px; }
+  .project:nth-child(1) { background: var(--yellow); transform: rotate(-0.6deg); }
+  .project:nth-child(2) { background: var(--pink);   transform: rotate(0.7deg); }
+  .project:nth-child(3) { background: var(--blue);   transform: rotate(0.5deg); }
+  .project:nth-child(4) { background: var(--lime);   transform: rotate(-0.8deg); }
+  .project:nth-child(1):hover { transform: rotate(-0.6deg) translate(-3px, -3px); }
+  .project:nth-child(2):hover { transform: rotate(0.7deg)  translate(-3px, -3px); }
+  .project:nth-child(3):hover { transform: rotate(0.5deg)  translate(-3px, -3px); }
+  .project:nth-child(4):hover { transform: rotate(-0.8deg) translate(-3px, -3px); }
+  .project-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .project-name {
+    font-family: var(--disp);
+    font-size: 30px;
+  }
+  .project-meta {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--ink);
+    color: #fff;
+    padding: 3px 10px;
+  }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .project-desc {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .project-foot {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .project-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  /* papers */
+  .list { display: grid; gap: 14px; }
+  .paper {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .venue {
+    font-family: var(--disp);
+    font-size: 15px;
+    padding: 6px 12px;
+    border: 2px solid var(--ink);
+  }
+  .paper:nth-child(1) .venue { background: var(--orange); }
+  .paper:nth-child(2) .venue { background: var(--purple); }
+  .paper:nth-child(3) .venue { background: var(--lime); }
+  .paper-body { flex: 1; min-width: 280px; }
+  .paper-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .paper-note {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+
+  /* experience */
+  .exp {
+    background: #fff;
+    padding: 14px 20px;
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--ink);
+    color: #fff;
+    padding: 3px 10px;
+  }
+  .exp-role {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .exp-org {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .exp-note {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #555;
+    margin-left: auto;
+  }
+
+  /* contact */
+  .contacts {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .contacts a:nth-child(1) { background: var(--yellow); }
+  .contacts a:nth-child(2) { background: var(--pink); }
+  .contacts a:nth-child(3) { background: var(--blue); }
+  .contacts a:nth-child(4) { background: var(--lime); }
+  .contact-k {
+    font-family: var(--disp);
+    font-size: 16px;
+  }
+  .contact-v {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .page { padding: 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .projects { grid-template-columns: 1fr; }
+    .hero-name { font-size: clamp(56px, 14vw, 110px); letter-spacing: -1px; }
+    .exp-note { margin-left: 0; }
+    .project-year { margin-left: 0; }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .topbar { font-size: 11.5px; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- top bar -->
+  <div class="card topbar">
+    <span class="badge-online">● ONLINE</span>
+    <span>@lisi_dev</span>
+    <span class="spacer"></span>
+    <span>上海 · 远程</span>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="card hero-left">
+      <div class="hero-tag">天才程序员 · 独立开发者</div>
+      <h1 class="hero-name">李四</h1>
+      <p class="hero-blurb">独立开发者，热衷于本地优先软件、开发者工具与极简设计。白天写产品，深夜读论文。相信好工具应该安静地待在你需要它的地方。</p>
+    </div>
+    <div class="stats">
+      <div class="card stat pink"><div class="v">12+</div><div class="k">独立项目</div></div>
+      <div class="card stat blue"><div class="v">18.4k</div><div class="k">开源 Star</div></div>
+      <div class="card stat lime"><div class="v">3</div><div class="k">发表论文</div></div>
+      <div class="card stat orange"><div class="v">4</div><div class="k">咖啡 / 天</div></div>
+    </div>
+  </section>
+
+  <!-- projects -->
+  <h2 class="card section-head" style="background: var(--pink);">★ 独立项目 / PROJECTS</h2>
+  <div class="projects">
+    <article class="card project">
+      <div class="project-head">
+        <span class="project-name">Lumen</span>
+        <span class="project-meta" style="margin-left:auto;">8.9k★</span>
+      </div>
+      <div class="project-tag">本地优先 AI 笔记</div>
+      <p class="project-desc">把笔记、任务和想法装进一个端到端加密、离线可用的知识库，内置本地大模型补全。</p>
+      <div class="project-foot">
+        <span class="chip">Rust</span>
+        <span class="chip">Tauri</span>
+        <span class="chip">SQLite</span>
+        <span class="chip">WASM</span>
+        <span class="project-year">2025</span>
+      </div>
+    </article>
+    <article class="card project">
+      <div class="project-head">
+        <span class="project-name">Quill</span>
+        <span class="project-meta" style="margin-left:auto;">6.2k★</span>
+      </div>
+      <div class="project-tag">极简 Markdown 博客引擎</div>
+      <p class="project-desc">一条命令把文件夹变成快到离谱的静态博客。零配置，无运行时，纯静态输出。</p>
+      <div class="project-foot">
+        <span class="chip">Go</span>
+        <span class="chip">Templ</span>
+        <span class="chip">HTMX</span>
+        <span class="project-year">2024</span>
+      </div>
+    </article>
+    <article class="card project">
+      <div class="project-head">
+        <span class="project-name">Pulse</span>
+        <span class="project-meta" style="margin-left:auto;">3.3k★</span>
+      </div>
+      <div class="project-tag">自托管服务器监控</div>
+      <p class="project-desc">单文件二进制的服务器监控面板，资源占用极低，三分钟接入告警。</p>
+      <div class="project-foot">
+        <span class="chip">Go</span>
+        <span class="chip">Svelte</span>
+        <span class="chip">TimescaleDB</span>
+        <span class="project-year">2023</span>
+      </div>
+    </article>
+    <article class="card project">
+      <div class="project-head">
+        <span class="project-name">Glyph</span>
+        <span class="project-meta" style="margin-left:auto;">2.1k★</span>
+      </div>
+      <div class="project-tag">终端代码截图工具</div>
+      <p class="project-desc">在终端里把代码渲染成精致的分享图，支持主题、水印与一键上传。</p>
+      <div class="project-foot">
+        <span class="chip">Rust</span>
+        <span class="chip">Ratatui</span>
+        <span class="project-year">2023</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- papers -->
+  <h2 class="card section-head" style="background: var(--blue);">✎ 发表论文 / PAPERS</h2>
+  <div class="list">
+    <div class="card paper">
+      <span class="venue">NeurIPS 2024</span>
+      <div class="paper-body">
+        <div class="paper-title">面向边缘设备的轻量级神经网络结构化压缩</div>
+        <div class="paper-note">第一作者 · 提出一种在 4MB 内存约束下保持 92% 精度的剪枝-量化联合方法。</div>
+      </div>
+    </div>
+    <div class="card paper">
+      <span class="venue">OSDI 2023</span>
+      <div class="paper-body">
+        <div class="paper-title">本地优先应用中的无冲突数据同步</div>
+        <div class="paper-note">共同一作 · 为离线优先软件设计的低带宽 CRDT 合并协议。</div>
+      </div>
+    </div>
+    <div class="card paper">
+      <span class="venue">VLDB 2022</span>
+      <div class="paper-body">
+        <div class="paper-title">分布式键值存储的自适应一致性</div>
+        <div class="paper-note">第二作者 · 根据访问模式在强一致与最终一致之间动态切换。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- experience -->
+  <h2 class="card section-head" style="background: var(--lime);">◆ 工作 / 教育</h2>
+  <div class="list">
+    <div class="card exp">
+      <span class="exp-period">2024 — 至今</span>
+      <span class="exp-role">独立开发者</span>
+      <span class="exp-org">自由职业</span>
+      <span class="exp-note">全职做自己的产品与开源工具。</span>
+    </div>
+    <div class="card exp">
+      <span class="exp-period">2021 — 2024</span>
+      <span class="exp-role">高级软件工程师</span>
+      <span class="exp-org">某科技公司 · 基础设施组</span>
+      <span class="exp-note">负责分布式存储与开发者平台。</span>
+    </div>
+    <div class="card exp">
+      <span class="exp-period">2019 — 2021</span>
+      <span class="exp-role">软件工程师</span>
+      <span class="exp-org">某初创公司</span>
+      <span class="exp-note">从 0 到 1 搭建后端与数据管线。</span>
+    </div>
+    <div class="card exp">
+      <span class="exp-period">2017 — 2019</span>
+      <span class="exp-role">计算机科学 硕士</span>
+      <span class="exp-org">某顶尖大学</span>
+      <span class="exp-note">研究方向：系统与机器学习。</span>
+    </div>
+    <div class="card exp">
+      <span class="exp-period">2013 — 2017</span>
+      <span class="exp-role">计算机科学 学士</span>
+      <span class="exp-org">某顶尖大学</span>
+      <span class="exp-note">ACM 校队 · 优秀毕业生。</span>
+    </div>
+  </div>
+
+  <!-- contact -->
+  <h2 class="card section-head" style="background: var(--orange);">✦ 一起搞事情 / CONTACT</h2>
+  <div class="contacts">
+    <a class="pill" href="#"><span class="contact-k">GitHub</span><span class="contact-v">github.com/lisi ↗</span></a>
+    <a class="pill" href="mailto:hi@lisi.dev"><span class="contact-k">Email</span><span class="contact-v">hi@lisi.dev ↗</span></a>
+    <a class="pill" href="#"><span class="contact-k">X</span><span class="contact-v">@lisi_dev ↗</span></a>
+    <a class="pill" href="#"><span class="contact-k">RSS</span><span class="contact-v">lisi.dev/feed ↗</span></a>
+  </div>
+
+</div>
+</body>
+</html>
